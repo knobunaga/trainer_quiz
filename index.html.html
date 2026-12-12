@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>トレーナー認定クイズ100</title>
+<meta name="description" content="ジムのトレーナー向け4択クイズ。全100問からランダム出題。栄養・PFC・トレーニング原則・RM換算などを1問ずつチェック。">
+<meta property="og:title" content="トレーナー認定クイズ100">
+<meta property="og:description" content="全100問からランダム出題。あなたのトレーナー知識をチェック！">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#09090b;--card:#141418;--tx:#f4f4f5;--sub:#8b8b95;--ac:#ff4d1f;--gd:#f5c451;--ok:#34d399;--ng:#f43f5e;--bd:#26262d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 400px at 50% -100px,#2a1208,transparent),var(--bg);color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.65;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+.eyebrow{text-align:center;font-size:11px;letter-spacing:.35em;color:var(--ac);font-weight:700}
+h1{font-size:27px;margin:2px 0 4px;text-align:center;font-weight:900;background:linear-gradient(90deg,#fff,#ffb199);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--sub);text-align:center;font-size:12px;margin-bottom:16px}
+.card{background:linear-gradient(180deg,#17171c,var(--card));border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px #0008}
+button{font:inherit;color:var(--tx);background:#1b1b21;border:1px solid var(--bd);border-radius:10px;padding:13px 14px;cursor:pointer;width:100%;text-align:left;margin-bottom:9px;transition:.15s}
+button:hover:not(:disabled){border-color:var(--ac);background:#221915}
+button:disabled{cursor:default}
+button.pri{background:linear-gradient(90deg,#d93a10,var(--ac));border:0;text-align:center;font-weight:800;letter-spacing:.08em}
+button.sel{border-color:var(--gd);background:#2a2412}
+button.good{border-color:var(--ok);background:#0d2a20;color:var(--ok)}
+button.bad{border-color:var(--ng);background:#2a0f16;color:var(--ng)}
+.prog{font-size:11px;letter-spacing:.15em;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:6px}
+.pbar{height:4px;background:#23232a;border-radius:4px;overflow:hidden;margin-bottom:14px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#b8330f,var(--ac));transition:width .3s}
+.chap{font-size:12px;color:var(--ac);font-weight:700;margin-bottom:2px}
+.q{font-size:17px;font-weight:700;margin:4px 0 14px}
+.hint{font-size:12px;color:var(--gd);margin:-6px 0 10px}
+.ok{color:var(--ok);font-weight:800}.ng{color:var(--ng);font-weight:800}
+.score{font-size:72px;font-weight:900;text-align:center;line-height:1.1;background:linear-gradient(180deg,#ffe29a,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.title{text-align:center;font-weight:800;color:var(--gd);margin:4px 0}
+h3{margin:0 0 8px;font-size:12px;letter-spacing:.2em;color:var(--ac)}
+.rv{font-size:13px;border-bottom:1px solid var(--bd);padding:8px 0}.rv b{color:var(--ok)}
+.mode small{display:block;color:var(--sub);font-size:12px}
+</style></head><body><div class="wrap">
+<div class="eyebrow">TRAINER KNOWLEDGE CHECK</div>
+<h1>トレーナー認定クイズ100</h1>
+<div class="sub">全100問からランダム出題。1問ごとに正誤をチェック。</div>
+<noscript><div class="card" style="border-color:#ff4d1f;text-align:center"><b style="color:#ff4d1f">⚠️ このままでは遊べません</b><p style="font-size:14px">JavaScriptが動く環境（SafariやChromeなどのブラウザ）で開いてください。ファイルアプリのプレビューでは動きません。</p></div></noscript>
+<div id="app"></div></div>
+<script>
+const CH=["トレーナーの役割","五大栄養素・栄養の仕組み","カロリー計算・PFCバランス","血糖値・サプリメント","トレーニングの3原理5原則","筋収縮・トレーニングギア","RM換算・回数設定","トレーニングの三平面・補助","有酸素運動・指導時の注意事項"],EN=[5,20,35,45,60,70,80,90,100];
+const D=[
+["トレーナーの最も重要な役割はどれか？","自分の得意なトレーニングを教える|お客様が安全に正しくトレーニングできるようサポートする|できるだけ高重量を扱わせる|トレーニング時間を短縮させる","B"],
+["初心者がジムに通わなくなる理由として、資料で挙げられているものはどれか？","マシンの種類が多すぎる|食事制限が厳しい|やり方が分からず、聞ける人もいない|トレーニング時間が短すぎる","C"],
+["トレーニングで効果を得るために重要なのはどれか？","重量を最優先する|目的に合った正しいベクトルで取り組む|毎日同じ種目を行う|できるだけ多くの種目を行う","B"],
+["オフィシャルトレーナーの在籍によって期待できる効果はどれか？","会員の運動量が減る|マシンの故障が減る|退会率が低下する|会員の年齢層が変わる","C"],
+["トレーナーが指導する際に最も大切なのはどれか？","全員に同じメニューを提供する|お客様の目的に合わせて指導する|高重量を扱わせる|短時間で指導を終える","B"],
+["栄養がある状態とは、どの流れが滞りなくできている状態か？","摂取→吸収→消化→代謝|消化→摂取→代謝→吸収|摂取→消化→吸収→代謝|代謝→消化→摂取→吸収","C"],
+["摂取とは何を意味するか？","食べ物を分解すること|食べ物・飲み物を体内に取り込むこと|栄養素を使うこと|栄養素を排出すること","B"],
+["消化とは何を意味するか？","摂取したものを分解すること|分解したものを吸収すること|吸収したものを使うこと|食べ物を体外に排出すること","A"],
+["吸収とは何を意味するか？","食べ物を摂取すること|食べ物を分解すること|分解したものを取り込むこと|栄養素をエネルギーに変えること","C"],
+["五大栄養素に含まれないものはどれか？","タンパク質|脂質|炭水化物|アルコール","D"],
+["筋肉・内臓・骨・髪の毛などの材料となる栄養素はどれか？","脂質|タンパク質|炭水化物|ビタミン","B"],
+["1gあたり9kcalのエネルギーを持つ栄養素はどれか？","タンパク質|炭水化物|脂質|ビタミン","C"],
+["身体の主なエネルギー源となる栄養素はどれか？","炭水化物|ビタミン|ミネラル|水分","A"],
+["炭水化物は何と何に分類されるか？","糖質と脂質|糖質と食物繊維|タンパク質と糖質|ビタミンとミネラル","B"],
+["水溶性ビタミンの組み合わせはどれか？","A・D|E・K|B群・C|A・E・K","C"],
+["水溶性ビタミンの特徴はどれか？","体内に大量に蓄積される|過剰分は尿と一緒に排出される|水に溶けない|毎日摂取する必要がない","B"],
+["ビタミンB1が主に関与する代謝はどれか？","糖質|脂質|タンパク質|ミネラル","A"],
+["ビタミンB6が主に関与する代謝はどれか？","糖質|脂質|タンパク質|水分","C"],
+["骨形成を助けるビタミンはどれか？","ビタミンA|ビタミンC|ビタミンD|ビタミンE","C"],
+["血液の凝固作用を高めるビタミンはどれか？","ビタミンA|ビタミンB|ビタミンC|ビタミンK","D"],
+["タンパク質1gあたりのカロリーはどれか？","2kcal|4kcal|7kcal|9kcal","B"],
+["脂質1gあたりのカロリーはどれか？","4kcal|5kcal|7kcal|9kcal","D"],
+["炭水化物1gあたりのカロリーはどれか？","2kcal|4kcal|7kcal|9kcal","B"],
+["資料における体脂肪1kgあたりのカロリーはどれか？","4,000kcal|5,000kcal|7,200kcal|9,000kcal","C"],
+["減量を成功させるために必要な基本条件はどれか？","摂取カロリー＞総消費カロリー|摂取カロリー＝総消費カロリー|摂取カロリー＜総消費カロリー|タンパク質だけを摂取する","C"],
+["PFCの「P」が表すものはどれか？","Protein|Fat|Carbohydrate|Calorie","A"],
+["PFCの「F」が表すものはどれか？","Fiber|Fat|Food|Fitness","B"],
+["PFCの「C」が表すものはどれか？","Calcium|Creatine|Carbohydrate|Cholesterol","C"],
+["資料で推奨されている基本的なタンパク質摂取量は体重1kgあたり何gか？","0.5g|1g|2g|5g","C"],
+["トレーニング上級者で筋肉量によっては、タンパク質摂取量を体重1kgあたりどの程度に設定するか？","1〜1.5g|1.5〜2g|2.5〜3g|4〜5g","C"],
+["必須アミノ酸とはどのようなものか？","体内で十分に合成できるアミノ酸|体内では合成されず食物から補給する必要があるアミノ酸|筋肉にしか存在しないアミノ酸|脂質から作られるアミノ酸","B"],
+["BCAAに含まれるアミノ酸の組み合わせはどれか？","バリン・ロイシン・イソロイシン|グリシン・アラニン・セリン|リジン・メチオニン・ヒスチジン|トリプトファン・チロシン・グルタミン","A"],
+["必須アミノ酸を覚える際の語呂合わせとして資料で紹介されているものはどれか？","フロバイスヒトリジメ|アルファベット順|PFCバランス|ABCトレーニング","A"],
+["食事誘発性熱産生が最も高い栄養素はどれか？","タンパク質|脂質|炭水化物|水分","A"],
+["資料の減量時のPFC設定例で、脂質は総摂取カロリーの何％程度に設定されているか？","5〜10％|10〜15％|20〜30％|40〜50％","C"],
+["血糖値の上下を少なくするために重要なことはどれか？","食事を1日1回にする|食事量を少なくし、食事回数を増やす|糖質を大量に摂取する|食事の間隔を極端に長くする","B"],
+["GI値とは何を表す指標か？","食品のタンパク質含有量|食品の脂質含有量|食品を食べたときの血糖値の上がりやすさ|食品の総カロリー","C"],
+["血糖値が急上昇した際に大量に分泌されやすいホルモンはどれか？","テストステロン|インスリン|アドレナリン|コルチゾール","B"],
+["インスリンにはどのような作用があるか？","脂肪の合成を促す|血糖値を上昇させる|タンパク質を分解するだけ|骨を直接形成する","A"],
+["プロテインとは何か？","脂質を粉末化したもの|タンパク質を粉末化したもの|炭水化物を粉末化したもの|ビタミンを粉末化したもの","B"],
+["BCAAを構成するアミノ酸はどれか？","バリン・ロイシン・イソロイシン|グルタミン・アルギニン・グリシン|リジン・ヒスチジン・メチオニン|アラニン・セリン・チロシン","A"],
+["クレアチンに期待される効果として資料に記載されているものはどれか？","持久力のみの向上|瞬発力向上や挙上重量増加|柔軟性の向上|体脂肪の直接的な燃焼","B"],
+["グルタミンに期待される効果はどれか？","筋肉の分解を防ぎ、免疫力を向上させる|脂質の吸収を完全に止める|骨密度を直接増加させる|血糖値を必ず低下させる","A"],
+["マルチビタミンの主な目的はどれか？","タンパク質を補給する|多くのビタミンを手軽に補給する|炭水化物を補給する|脂質を補給する","B"],
+["資料によると、クレアチンが主なエネルギー源となる運動はどれか？","長時間の低強度運動|短時間高強度の運動|睡眠中の活動|ストレッチ","B"],
+["トレーニングの5原則に含まれないものはどれか？","過負荷の原則|漸進性の原則|全面性の原則|意識性の原則","A"],
+["筋肉を成長させるために、徐々に負荷を高める原則はどれか？","全面性|個別性|漸進性|意識性","C"],
+["偏ったトレーニングではなく、全身を鍛えることを重視する原則はどれか？","全面性|反復性|漸進性|個別性","A"],
+["トレーニングを継続することで効果が現れるという原則はどれか？","意識性|反復性|個別性|全面性","B"],
+["性別・年齢・体力などに合わせて負荷を設定する原則はどれか？","漸進性|全面性|個別性|反復性","C"],
+["トレーニングの目的や鍛えられる部位を理解して行う原則はどれか？","意識性|全面性|反復性|漸進性","A"],
+["日常生活以上の負荷を身体に与える必要があるという原理はどれか？","可逆性|過負荷|特異性|全面性","B"],
+["トレーニングを中止すると、獲得した体力や筋力が元に戻ってしまう原理はどれか？","特異性|過負荷|可逆性|個別性","C"],
+["トレーニングのやり方によって効果が変わる原理はどれか？","特異性|可逆性|反復性|全面性","A"],
+["漸進性過負荷の原則とはどれか？","常に同じ重量でトレーニングする|負荷を高めながらトレーニングを継続する|毎回重量を下げる|トレーニング頻度を減らす","B"],
+["アイソレーション種目の説明として正しいものはどれか？","複数の関節を動かす運動|単一の関節と筋肉を中心に動かす運動|全身を同時に動かす運動|有酸素運動の一種","B"],
+["コンパウンド種目の例はどれか？","アームカール|レッグエクステンション|ベンチプレス|サイドレイズ","C"],
+["アイソレーション種目のメリットはどれか？","複数の筋肉を同時に鍛えられる|ピンポイントで狙った筋肉を意識できる|必ず高重量を扱える|フォームを覚える必要がない","B"],
+["コンパウンド種目のデメリットはどれか？","一度に複数の筋肉を鍛えられない|複数の関節を動かすためフォームが難しい|高重量を扱えない|筋肉への刺激がない","B"],
+["筋トレと有酸素運動の順番として、脂肪燃焼に効果的と資料で紹介されているものはどれか？","有酸素運動→筋トレ|筋トレ→有酸素運動|どちらも同時に行う|順番は関係なくストレッチだけ行う","B"],
+["コンセントリック収縮とはどのような状態か？","筋肉が伸びながら力を発揮する|筋肉が縮みながら力を発揮する|筋肉が動かずに力を発揮する|筋肉が完全に脱力する","B"],
+["エキセントリック収縮とはどのような状態か？","筋肉が縮みながら力を発揮する|筋肉が伸びながら力を発揮する|筋肉が動かずに力を発揮する|筋肉が休息している状態","B"],
+["資料では、筋肉量を増やすために特に意識するべき収縮はどれか？","コンセントリック収縮|エキセントリック収縮|等尺性収縮のみ|収縮を意識する必要はない","B"],
+["トレーニングギアの主な目的はどれか？","トレーニング時間を長くする|身体や関節の保護、フォームのサポート|筋肉を使わずに運動する|有酸素運動の効率を下げる","B"],
+["リストラップの主な使用目的はどれか？","膝関節の保護|手首の保護|腰の保護|足首の保護","B"],
+["トレーニングベルトの主な効果はどれか？","握力を高める|腹圧を高め、体幹を安定させる|膝の可動域を広げる|有酸素運動の心拍数を下げる","B"],
+["パワーグリップの主な目的はどれか？","握力をサポートする|膝を固定する|腰を固定する|足首の可動域を制限する","A"],
+["RMとは何を意味するか？","最大心拍数|最大反復回数|最大酸素摂取量|最大消費カロリー","B"],
+["1RMとはどのような重量か？","10回ギリギリできる重量|5回ギリギリできる重量|1回ギリギリできる重量|20回ギリギリできる重量","C"],
+["資料のRM換算表において、10RMは1RMの何％か？","50％|60％|75％|90％","C"],
+["100kgが1RMの場合、5RMの目安はどれか？","70kg|80kg|87.5kg|95kg","C"],
+["100kgが1RMの場合、10RMの目安はどれか？","60kg|75kg|85kg|95kg","B"],
+["初心者に重量設定をする際、最も優先するべきことはどれか？","限界まで追い込むこと|高重量を扱うこと|フォームの習得|休憩時間を短くすること","C"],
+["筋力アップを目的とする場合の目安回数はどれか？","1〜2回|3〜6回|8〜12回|15〜20回","B"],
+["筋力アップを目的とする場合の目安セット数はどれか？","1セット|2セット|3〜5セット|8〜10セット","C"],
+["筋肥大を目的とする場合の目安回数はどれか？","1〜3回|3〜6回|8〜12回|20〜30回","C"],
+["筋肥大を目的とする場合の目安休憩時間はどれか？","10秒|30秒|1分|5分以上","C"],
+["引き締めを目的とする場合の目安回数はどれか？","3〜6回|8〜12回|15〜20回|1〜2回","C"],
+["引き締めを目的とする場合の目安休憩時間はどれか？","10秒|30秒|1分|5分","B"],
+["資料で筋肥大を目的とする場合の目安セット数はどれか？","1セット|2〜3セット|5〜7セット|8〜10セット","B"],
+["トレーニング指導で意識する三平面はどれか？","矢状面・前額面・水平面|上面・下面・側面|内側面・外側面・中央面|前面・後面・上面","A"],
+["矢状面とはどの方向から見た動きか？","正面|真横|真上|真下","B"],
+["前額面とはどの方向から見た動きか？","真横|真上|正面|真下","C"],
+["水平面とはどの方向から見た動きか？","正面|真横|頭頂部から|足元から","C"],
+["トレーニングの補助の目的として正しいものはどれか？","安全の確保・フォームの確認・フォースドレップ|重量の増加のみ|トレーニング時間の短縮のみ|筋肉痛の軽減のみ","A"],
+["スティッキングポイントとは何か？","最も楽に動作できるポイント|動作中に最も負担がかかるポイント|筋肉が完全に休むポイント|ストレッチを行うポイント","B"],
+["補助を行う際に適切なのはどれか？","動作が止まる前から強く補助する|動きが止まらないギリギリの力加減で補助する|最初から重量を全て持つ|お客様のフォームを確認しない","B"],
+["種目を行う順番として基本的に適切なのはどれか？","小さい筋肉から大きい筋肉|大きい筋肉から小さい筋肉|順番は必ずランダム|アイソレーション種目から必ず始める","B"],
+["コンパウンド種目とアイソレーション種目の順番として基本的に推奨されるものはどれか？","アイソレーション→コンパウンド|コンパウンド→アイソレーション|必ず交互に行う|どちらか一方しか行わない","B"],
+["資料における主な大きい筋肉の順番で、最初に挙げられているのはどれか？","胸の筋肉|背中の筋肉|脚の筋肉|肩の筋肉","C"],
+["有酸素運動とはどのような運動か？","短時間の高強度運動|長時間続けることができる強度の低い運動|最大筋力を発揮する運動|関節を動かさない運動","B"],
+["資料で脂肪燃焼に効果的とされている有酸素運動の心拍数は最大心拍数の何％か？","20〜40％|40〜50％|60〜80％|90〜100％","C"],
+["資料に記載されている最大心拍数の計算式はどれか？","180－年齢|200－年齢|220－年齢|240－年齢","C"],
+["有酸素運動のおすすめ時間として資料に記載されているものはどれか？","5〜10分|10〜15分|20〜50分程度|90〜120分","C"],
+["有酸素運動を長時間行いすぎることによる懸念として資料に挙げられているものはどれか？","コルチゾールの分泌が高まり、筋肉の分解を促す|必ず筋力が向上する|骨密度が急激に増加する|血糖値が必ずゼロになる","A"],
+["コンセントリック収縮時の基本的な呼吸方法はどれか？","息を吸う|息を吐く|息を止め続ける|呼吸を意識しない","B"],
+["エキセントリック収縮時の基本的な呼吸方法はどれか？","息を吐く|息を吸う|呼吸を止める|呼吸を速くする","B"],
+["肘関節や膝関節を伸展させる種目で注意することはどれか？","関節を勢いよく伸ばし切る|関節に負担がかかるため伸展しきらないようにする|常に反動を使う|可動域を無制限に広げる","B"],
+["1レップごとにプレートを置かない理由はどれか？","筋肉を休ませないためだけ|負荷が抜けてしまうため|重量が増えるため|関節の可動域が広がるため","B"],
+["フォームをチェックする際に重要なことはどれか？","正面からだけ確認する|真横からだけ確認する|様々な角度からフォームを確認する|重量だけを確認する","C"]
+];
+const Q=D.map((d,i)=>({n:i+1,ch:EN.findIndex(e=>i<e),q:d[0],o:d[1].split("|"),a:[...d[2]].map(c=>"ABCD".indexOf(c))}));
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let list,idx,score,wrong,mode,sel;
+function menu(){
+ $("app").innerHTML=`<div class="card"><h3>MODE SELECT</h3>
+ <button class="mode" onclick="start(10)"><b>クイック 10問</b><small>ランダムに10問。スキマ時間に</small></button>
+ <button class="mode" onclick="start(20)"><b>スタンダード 20問</b><small>ランダムに20問</small></button>
+ <button class="mode" onclick="start(100)"><b>フル 100問</b><small>全100問をランダムな順番で</small></button></div>`}
+function start(n,ids){mode=n;list=ids?shuf(ids):shuf(Q.map((_,i)=>i)).slice(0,n);idx=0;score=0;wrong=[];show()}
+function show(){
+ if(idx>=list.length)return result();
+ const q=Q[list[idx]],multi=q.a.length>1;sel=new Set();
+ const order=shuf(q.o.map((_,i)=>i));
+ $("app").innerHTML=`<div class="card"><div class="prog"><span>QUESTION ${idx+1} / ${list.length}</span><span>SCORE ${score}</span></div><div class="pbar"><i style="width:${idx/list.length*100}%"></i></div>
+ <div class="chap">第${q.ch+1}章 ${CH[q.ch]}</div><div class="q">${q.q}</div>${multi?'<div class="hint">複数選択：当てはまるものをすべて選んで「回答する」</div>':""}
+ <div id="opts">${order.map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join("")}</div><div id="fb"></div></div>`;
+ document.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>pickOpt(b,q,multi));
+ if(multi){$("fb").innerHTML='<button class="pri" id="go">回答する</button>';$("go").onclick=()=>judge(q)}
+}
+function pickOpt(b,q,multi){const i=+b.dataset.i;if(!multi){sel=new Set([i]);return judge(q)}sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle("sel")}
+function judge(q){
+ if(!sel.size)return;
+ const ok=sel.size==q.a.length&&q.a.every(i=>sel.has(i));
+ document.querySelectorAll("#opts button").forEach(b=>{const i=+b.dataset.i;b.disabled=true;b.classList.remove("sel");if(q.a.includes(i))b.classList.add("good");else if(sel.has(i))b.classList.add("bad")});
+ if(ok)score++;else wrong.push(list[idx]);
+ const last=idx+1>=list.length,ans=q.a.map(i=>q.o[i]).join("／");
+ $("fb").innerHTML=(ok?'<p class="ok">⭕ 正解！</p>':`<p class="ng">❌ 不正解</p><p style="margin-top:-6px;font-size:14px">正解：<b>${ans}</b></p>`)+`<button class="pri" id="nx">${last?"結果を見る":"次の問題へ"}</button>`;
+ $("nx").onclick=()=>{idx++;show()};
+}
+function result(){
+ const n=list.length,p=Math.round(score/n*100);
+ const t=p==100?"パーフェクト！ 文句なしのマスタートレーナー":p>=90?"素晴らしい！ 現場で自信を持って指導できるレベル":p>=75?"合格ライン。あと一歩で完璧":p>=60?"基礎は身についている。復習で伸ばそう":"まだ伸びしろたっぷり。もう一度チャレンジ";
+ $("app").innerHTML=`<div class="card"><div class="prog"><span>RESULT</span><span>${n}問中</span></div><div class="score">${score}/${n}</div><div class="title">正答率 ${p}%</div><p style="text-align:center;color:var(--sub);margin:4px 0">${t}</p></div>
+ ${wrong.length?`<div class="card"><h3>REVIEW（間違えた問題 ${wrong.length}問）</h3>${wrong.map(i=>{const q=Q[i];return`<div class="rv">Q${q.n}. ${q.q}<br>正解：<b>${q.a.map(k=>q.o[k]).join("／")}</b></div>`}).join("")}</div>`:""}
+ ${wrong.length?'<button class="pri" id="rt">間違えた問題だけ再挑戦</button>':""}
+ <button class="pri" id="again" style="margin-top:8px">もう一度（ランダム）</button><button id="mn" style="text-align:center;margin-top:8px">モード選択へ</button>`;
+ if(wrong.length){const w=wrong.slice();$("rt").onclick=()=>start(w.length,w)}
+ $("again").onclick=()=>start(mode>=100?100:Math.min(mode,100));$("mn").onclick=menu;window.scrollTo(0,0);
+}
+menu();
+</script></body></html>
